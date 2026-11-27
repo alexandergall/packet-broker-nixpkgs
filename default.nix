@@ -7,8 +7,8 @@
 let
   pkgs = import (fetchTarball {
     ## Branch open-p4studio
-    url = https://github.com/alexandergall/bf-sde-nixpkgs/archive/a7a467b.tar.gz;
-    sha256 = "0g7xg5gak4mi99bkpm0127rr1nng59lcyx803bcdavhq1dp0s9jb";
+    url = https://github.com/alexandergall/bf-sde-nixpkgs/archive/ef78638.tar.gz;
+    sha256 = "01k6y620726pij7m30pfd2imzjy35z30fszaaghaq2kip4yxazx8";
   }) {
     overlays = import ./overlay;
     withAsic = true;
