@@ -27,8 +27,8 @@ let
   src = pkgs.fetchFromGitHub {
     owner = "alexandergall";
     repo = "packet-broker";
-    rev = "d35769e";
-    sha256 = "sha256-aQjueGaiRH/17xNC9Auou1jIqS11evza2C80cLcq8+Y=";
+    rev = "3788604";
+    sha256 = "sha256-pExRXuFTFmBjtVMJEW9BzUxTa0cYGbd36hhcW6UrUEY=";
   };
   sliceCommon = {
     inherit versionFile;

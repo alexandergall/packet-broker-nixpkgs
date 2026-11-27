@@ -5,7 +5,7 @@
 SYSTEMD_DIR=/etc/systemd/system
 CONFIG_DIR=/etc/packet-broker
 CONFIG=$CONFIG_DIR/config.json
-SCHEMA=$CONFIG_DIR/schema.json
+SCHEMA_DIR=$CONFIG_DIR/schema
 SNMP_CONFIG_DIR=/etc/snmp
 SNMPD_CONFIG=$SNMP_CONFIG_DIR/snmpd.conf
 IFINDEX=$SNMP_CONFIG_DIR/ifindex
@@ -30,7 +30,8 @@ activate () {
     for dir in $CONFIG_DIR $SNMP_CONFIG_DIR $SNMP_STATE_DIR; do
         [ -d $dir ] || mkdir -p $dir
     done
-    for file in $SCHEMA $IFINDEX $INTERFACE_CONFIG; do
+    ln -fsT $PROFILE$SCHEMA_DIR $SCHEMA_DIR
+    for file in $IFINDEX $INTERFACE_CONFIG; do
         ## For some weird reason, the Snabb SNMP agent barfs
         ## when doing a stat() on the ifindex file in the Nix
         ## store. So, instead of linking to the file, we copy

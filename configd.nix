@@ -15,6 +15,7 @@ in python.pkgs.buildPythonApplication {
 
   postInstall = ''
     mkdir -p $out/etc/packet-broker
-    cp config.json schema.json $out/etc/packet-broker
+    cp config.json $out/etc/packet-broker
+    cp -r schema $out/etc/packet-broker
   '';
 }
