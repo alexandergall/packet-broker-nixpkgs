@@ -13,6 +13,19 @@ onieInstaller-SWITCH:
 	NIX_PATH= nix-build -j auto -A onieInstaller --argstr gitTag $(gitTag) \
 	  --arg onieUsers '{ansible = {useraddArgs = "-s /bin/bash"; sshPublicKey = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDS/xdgmacIpg2bpsdqFETevQKPqyi3Pmn9lDaHQ/QYsz7eqsZAX/Tn+0NBL6sVb4C5g2Qk9EzKPs1v1F3p5bwaDq08aC+cRgKndWwjpZxj/MV0HQhzC5NpfBcE0TS5nzLJFjEs2qxQorZ07PglsYLCTxhe0vI36ddvfM1VIhc0Wa+h97CPjfIWNWUSAKKhjznpyJKONwWcHeM15MCzow6riDrHo14DsnoW9T68h3Qcd1RUUPx5xG6vd9cZ/7bAqru44RdDq4FUpkmPK+W6VN7bRqOxXC1TbKbptpeITcQdiBWblNgao9bvOtpxjXd1uEU0h9oqCsMn0tjIIsFYT2Wz ansible";};}'
 
+rtap:
+	NIX_PATH= nix-build -j auto -A rtap
+
+rtap-install:
+	NIX_PATH= nix-env -i $$(nix-build -j auto -A rtap)
+
+## Easy way to make the brokerctl command available
+configd:
+	NIX_PATH= nix-build -j auto -A configd
+
+configd-install:
+	NIX_PATH= nix-env -i $$(nix-build -j auto -A configd)
+
 standaloneInstaller:
 	NIX_PATH= nix-build -j auto -A standaloneInstaller --argstr gitTag $(gitTag)
 	@set -e; \
