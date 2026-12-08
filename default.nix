@@ -27,14 +27,17 @@ let
   src = pkgs.fetchFromGitHub {
     owner = "alexandergall";
     repo = "packet-broker";
-    rev = "59cdc8f";
-    sha256 = "sha256-p57PRhbR/00B5D7yG9EVuqre86de8clWPtxTqxJjx34=";
+    rev = "67a9555";
+    sha256 = "sha256-TGPMpL6x3OQgRT93FNwCqA/Ol4fa7/NBfqJfoPY/XE0=";
+  };
+  rtap = pkgs.callPackage ./rtap.nix {
+    inherit src version configd;
+  };
+  configd = pkgs.callPackage ./configd.nix {
+    inherit bf-sde src version;
   };
   sliceCommon = {
-    inherit versionFile;
-    configd = pkgs.callPackage ./configd.nix {
-      inherit bf-sde src version;
-    };
+    inherit versionFile configd;
     release-manager = support.mkReleaseManager {
       inherit version nixProfile;
       apiType = "github";
@@ -115,7 +118,7 @@ let
   };
 
 in {
-  inherit release releaseClosure onieInstaller standaloneInstaller;
+  inherit release releaseClosure onieInstaller standaloneInstaller rtap configd;
   ## For the "install" make target
   inherit (sliceCommon) release-manager;
 

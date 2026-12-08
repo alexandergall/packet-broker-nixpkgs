@@ -23,6 +23,7 @@ Contents
    * [Building](#building)
       * [From Scratch](#buildingScratch)
 	  * [Installers from pre-Built Packages](#buildingPreBuilt)
+      * [`rtap` utility](#buildingRtap)
 
 ## <a name="overview"></a>Overview
 
@@ -627,3 +628,26 @@ trusted-public-keys = cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDS
 Don't forget to run `systemctl restart nix-daemon` after changing this
 files.  You can then proceed to build the `onieInstaller` and
 `standaloneInstaller` packages as described in the previous chapter.
+
+### <a name="buildingRtap"></a>`rtap` utility
+
+To build the `rtap` utility, execute
+
+```
+$ make rtap
+```
+
+then run it with
+
+```
+$ result/bin/rtap
+```
+
+To install it in the user's profile, execute
+
+```
+$ make rtap-install
+[...]
+$ type rtap
+rtap is hashed (/home/gall/.nix-profile/bin/rtap)
+```
