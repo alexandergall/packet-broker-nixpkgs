@@ -27,8 +27,8 @@ let
   src = pkgs.fetchFromGitHub {
     owner = "alexandergall";
     repo = "packet-broker";
-    rev = "67a9555";
-    sha256 = "sha256-TGPMpL6x3OQgRT93FNwCqA/Ol4fa7/NBfqJfoPY/XE0=";
+    rev = "00b8288";
+    sha256 = "sha256-NYcr9nM1ddfvM9XtCJvI3Wc/z9crUSZvM5ESbfhlo1U=";
   };
   rtap = pkgs.callPackage ./rtap.nix {
     inherit src version configd;
